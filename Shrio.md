@@ -1,4 +1,15 @@
-##如何集成
+##  相关概念
+1.SecurityManager 是 Shiro 框架的核心，充当“保护伞”，**引用了多个内部嵌套安全组件，它们形成了对象图。但是，一旦 SecurityManager 及
+
+其内部对象图配置好，它就会退居幕后，应用开发人员几乎把他们的所有时间都花在 Subject API 调用上**
+2.多数用户执行访问控制是通过 角色 + 权限 的概念来完成的。角色是所有用户个体的一个分组，如管理员、普通用户、商家等；而权限 则表示具体能
+
+够操作的行为，比如查询所有用户、删除某些用户、修改信息等等，是与具体应用资源直接挂钩的。
+3.Shiro 的架构允许可插拔的会话数据存储，如企业缓存、关系数据库、NoSQL 系统等。这意味着，只要配置会话集群一次，它就会以相同的方式作，
+
+跟部署环境无关 - Tomcat、Jetty、JEE 服务器或者独立应用。不管如何部署应用，毋须重新配置应用。
+##  如何集成
+
 引入依赖
 进行相关配置主要是
 1.Shrioconfig设置拦截器进行权限配置
@@ -45,4 +56,32 @@ Shrio通过拦截器拦截相关请求进行权限比对
         return info;
     }
 
+
+在调用 login(）方法后，SecurityManager 会收到AuthenticationToken，并将其发送给已配置的 Realm，执行必须的认证检查，以往我们手动去数
+
+据库中进行校验和匹配的时代已经过去了，这些所有的操作，全部由Shiro 帮我们自动完成。当数据经过Realm 的检查后发现无法匹配，那么Shiro 就
+
+会返回 AuthenticationException 异常的子类，通过这些
+
 ```
+##  加密
+
+
+###  面向对象的MD5加密方式
+
+```String hex = new Md5Hash(myFile).toHex(); 
+// SHA-512
+```
+String encodedPassword = new Sha512Hash(password, salt, count).toBase64();
+
+AesCipherService cipherService = new AesCipherService();
+cipherService.setKeySize(256);
+ 
+###   创建一个测试密钥进行加密 
+byte[] testKey = cipherService.generateNewKey();
+// 加密文件的字节： 
+byte[] encrypted = cipherService.encrypt(fileBytes, testKey);
+
+参考:
+<https://blog.csdn.net/u014745069/article/details/100812556>
+<https://blog.csdn.net/weixin_42236404/article/details/89070912>
