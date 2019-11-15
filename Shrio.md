@@ -83,6 +83,8 @@ byte[] testKey = cipherService.generateNewKey();
 byte[] encrypted = cipherService.encrypt(fileBytes, testKey);
 
 参考:
-1.<https://blog.csdn.net/u014745069/article/details/100812556>
-2.<https://blog.csdn.net/weixin_42236404/article/details/89070912>
-3.https://blog.csdn.net/weixin_42236404/article/details/89070912
+[相关概念].<https://blog.csdn.net/u014745069/article/details/100812556>
+[2].<https://blog.csdn.net/weixin_42236404/article/details/89070912>
+[实例]:3.https://blog.csdn.net/weixin_42236404/article/details/89070912
+
+[视频]:4.https://www.bilibili.com/video/av75594291?p=1
