@@ -164,6 +164,15 @@ public class TopicListener {
         System.out.println("TopicListener: consumer-a 收到一条信息: " + text);
     }
 }
+
+
+##  spring中的使用
+只需自动注入这两个对象即可进行操作因为这两个对象已经在自动配置文件中配置好
+   @Autowired
+    RabbitTemplate top;
+   @Autowired
 ```
+
+
 #####详细信息
 <https://www.cnblogs.com/elvinle/p/8457596.html>
