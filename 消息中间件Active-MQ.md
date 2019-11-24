@@ -6,6 +6,8 @@
 了, 很不利于系统扩展, 而且, 一步操作, 可能要等很久很久, 才能完成. 用户可愿意等?既然同步归档不可能了, 那是否有办法实现异步归档? 异步归档
 
 怎么实现呢?我们其实可以通过消息队列来实现异步归档. **学生这边点击归档后, 发个消息到队列中, 其他系统自行去读取, 然后完成各自系统应该完成的工作.**
+其实还有
+解耦 削峰 异步
 ##所依赖jar
 ```
 
@@ -171,8 +173,19 @@ public class TopicListener {
    @Autowired
     RabbitTemplate top;
    @Autowired
+
+##  自定义json序列化器
+public class MmqConfig {
+   public MessageConverter mq()
+   {
+
+  return  new Jackson2JsonMessageConverter();
+
+   }
+
+}
 ```
 
 
-#####详细信息
+##  详细信息
 <https://www.cnblogs.com/elvinle/p/8457596.html>
