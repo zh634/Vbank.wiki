@@ -31,6 +31,19 @@
           include /etc/nginx/fastcgi_params;
         }
 
+##负载均衡的配置
+upstreamserver  server
+
+{
+  //提供相同服务的tomcat名字
+
+
+
+}
+
+只需在location中加入 server
+
+
     # 定义错误提示页面
     error_page   500 502 503 504 /50x.html;  
         location = /50x.html {
@@ -40,7 +53,10 @@
     #静态文件，nginx自己处理
     location ~ ^/(images|javascript|js|css|flash|media|static)/ {
         root /var/www/virtual/htdocs;
-        #过期30天，静态文件不怎么更新，过期可以设大一点，如果频繁更新，则可以设置得小一点。
+        对于内容变化不经常变化的页面
+        过期30天，静态文件不怎么更新，过期可以设大一点，如果频繁更新，则可以设置得小一点
+
+        一般比较本地文件和服务器文件最后一次修改时间
         expires 30d;
     }
     #PHP 脚本请求全部转发到 FastCGI处理. 使用FastCGI默认配置.
@@ -67,3 +83,8 @@
 }
 
 ```
+## 高可用的配置即当一台服务器宕机之后服务还能继续进
+虚拟ip 对外提供服务当主机的脚本文件检测主机是否存活若存活则将虚拟ip绑定到主机的ip否则绑定到从机的ip
+从机备机
+
+
