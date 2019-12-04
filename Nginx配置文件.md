@@ -86,5 +86,42 @@ upstreamserver  server
 ## 高可用的配置即当一台服务器宕机之后服务还能继续进
 虚拟ip 对外提供服务当主机的脚本文件检测主机是否存活若存活则将虚拟ip绑定到主机的ip否则绑定到从机的ip
 从机备机
+## location匹配规则
+正则匹配
+~       区分大小写匹配
 
+~*     不区分大小写匹配
 
+!~      区分大小写不匹配
+        !~*    不区分大小写不匹配
+
+^      以什么开头的匹配
+
+$      以什么结尾的匹配
+
+*      代表任意字符
+## 匹配符优先级
+1.=
+2.空匹配符，满足精确匹配时
+3.^~
+4.~或~*
+5.空匹配符，满足以指定模式开始时的匹配时
+例子:
+```
+
+1.location ^~ /images/ {  configuration C }
+
+# 匹配任何已/images/开头的查询并且停止搜索。任何正则表达式将不会被测试。
+
+2.location ~* .(gif|jpg|jpeg)$ {   configuration  D }
+
+# 匹配任何已.gif、.jpg 或 .jpeg 结尾的请求，但是 所有 /images/开头的请求 会匹配到  configuration C
+
+ 
+
+       location  @named {  configuration  E } 
+       #它是专门用来处理“内部重定向（internally redirected ）
+
+ 
+```
+[参考链接] https://blog.csdn.net/weixin_30501857/article/details/96716819
