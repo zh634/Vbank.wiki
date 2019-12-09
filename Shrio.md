@@ -69,6 +69,19 @@ Shrio通过拦截器拦截相关请求进行权限比对
 会返回 AuthenticationException 异常的子类，通过这些
 
 ```
+##密码比较
+
+```
+SimpleCredentialsMatcher是shrio自带的比较器
+public class MyCredentialsMatcher extends SimpleCredentialsMatcher {
+    @Override
+    public boolean doCredentialsMatch(AuthenticationToken token, AuthenticationInfo info) {
+          Object tokenCredentials = getCredentials(token);
+        Object accountCredentials = getCredentials(info);
+        return super.equals(tokenCredentials, accountCredentials);
+    }
+}
+````
 ##  加密
 
 
@@ -86,10 +99,25 @@ cipherService.setKeySize(256);
 byte[] testKey = cipherService.generateNewKey();
 // 加密文件的字节： 
 byte[] encrypted = cipherService.encrypt(fileBytes, testKey);
+## 多realm
+ @Bean
+    public SecurityManager securityManager() {
+        DefaultWebSecurityManager securityManager = new DefaultWebSecurityManager();
+        ModularRealmAuthenticator modularRealmAuthenticator = new ModularRealmAuthenticator();
+        modularRealmAuthenticator.setAuthenticationStrategy(new FirstSuccessfulStrategy());
+        securityManager.setAuthenticator(modularRealmAuthenticator);
 
+        List<Realm> realms = new ArrayList<>();
+        // TODO-多个realms进配置在这里 
+        realms.add(getAdministatorRealm());
+        securityManager.setRealms(realms);
+        return securityManager;
 参考:
-[相关概念].<https://blog.csdn.net/u014745069/article/details/100812556>
+
+1.[相关概念].<https://blog.csdn.net/u014745069/article/details/100812556>
+
 [2].<https://blog.csdn.net/weixin_42236404/article/details/89070912>
+
 [实例]:3.https://blog.csdn.net/weixin_42236404/article/details/89070912
 
 [视频]:4.https://www.bilibili.com/video/av75594291?p=1
