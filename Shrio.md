@@ -1,7 +1,8 @@
 ##  相关概念
-1.SecurityManager 是 Shiro 框架的核心，充当“保护伞”，**引用了多个内部嵌套安全组件，它们形成了对象图。但是，一旦 SecurityManager 及
+1.SecurityManager 是 Shiro 框架的核心，充当“保护伞”，**引用了多个内部嵌套安全组件，它们形成了对象图。但是**，一旦 SecurityManager 及**
 
-其内部对象图配置好，它就会退居幕后，应用开发人员几乎把他们的所有时间都花在 Subject API 调用上（会话管理器，权限管理器，用户认证管理器，cache管理器）**
+**其内部对象图配置好，它就会退居幕后，应用开发人员几乎把他们的所有时间都花在 Subject API 调用上（会话管理器，权限管理器，用户认证管理器，cache管理器）****
+
 2.多数用户执行访问控制是通过 角色 + 权限 的概念来完成的。角色是所有用户个体的一个分组，如管理员、普通用户、商家等；而权限 则表示具体能
 
 够操作的行为，比如查询所有用户、删除某些用户、修改信息等等，是与具体应用资源直接挂钩的。
@@ -17,10 +18,13 @@
 3.其他例设置cache缓存
 
 主要包含四部分
-身份认证
-权限认证
-会话管理
-信息加密
+### 身份认证
+
+### 权限认证
+
+### 会话管理
+
+### 信息加密
 1.ShrioConfig
 设置相关权限
 
@@ -35,17 +39,18 @@ Shrio通过拦截器拦截相关请求进行权限比对
 
 
 ```
-
+ AuthorizingRealm 认证登录都只要实现这一个接口即可
     @Override
     protected AuthorizationInfo doGetAuthorizationInfo(PrincipalCollection principalCollection) {
         System.out.println("————权限认证————");
 
-    //得到主体
+    //得到主体认证后的信息
         String username = (String) SecurityUtils.getSubject().getPrincipal();
 
-         //
+         //返回AuthenticationInfo(是一个接口)的对象 SimpleAuthorizationInfo实现该接口并实现方法 getPrincipals
         SimpleAuthorizationInfo info = new SimpleAuthorizationInfo();
-
+        //授权时利用该方法得到认证信息
+        principals.getPrimaryPrincipal();
         //获得该用户角色一个角色对对应多个权限
         String role = userMapper.getRole(username);
         Set<String> set = new HashSet<>();
@@ -59,7 +64,7 @@ Shrio通过拦截器拦截相关请求进行权限比对
 
 在调用 login(）方法后，SecurityManager 会收到AuthenticationToken，并将其发送给已配置的 Realm，执行必须的认证检查，以往我们手动去数
 
-据库中进行校验和匹配的时代已经过去了，这些所有的操作，全部由Shiro 帮我们自动完成。当数据经过Realm 的检查后发现无法匹配，那么Shiro 就
+据库中进行校验和匹配的时代已经过去了，**这些所有的操作，全部由Shiro 帮我们自动完成。当数据经过Realm 的检查后发现无法匹配**，那么Shiro 就
 
 会返回 AuthenticationException 异常的子类，通过这些
 
