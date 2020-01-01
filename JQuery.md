@@ -47,11 +47,18 @@ D
 1.事件绑定
 1.on('',function())
 2.eventname(function)
-3.mouententer
-4.mouseleave
+3.mouententer mouseover
+4.mouseleave mouserout
+5.hover(function(){},function(){})
 2.事件解绑
 
-
+off(eventname)
 3.事件委托
-
+事件监听发生在父元素身上通过冒泡机制触发子元素
+delegate('selector','eventname',function(){})
+解除事件委托
 4.事件冒泡
+event.stop
+5.时间坐标
+event.offsetx:原点是当前元素左上角
+event.clientsetx:原点是窗口左上角
