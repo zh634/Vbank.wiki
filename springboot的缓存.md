@@ -12,8 +12,8 @@ cacheevict
 4.在代码中使用canchemange操作cahe
 
 
-5.对不同的数据库不同的配置文件起作用因为在创建cachemanage前首先进行判断这里以redi为例会自动加载rediscacheconfig
-## spring boot整合redis
+5.**对不同的数据库不同的配置文件起作用因为在创建cachemanage前首先进行判断这里以redi为例会自动加载rediscacheconfig
+## spring boot整合redis**
 
 通过redis的自动配置文件我们可以知道它创建了两个对象用于对redis数据库的操作 redistemplet(用于操作对象)和stringredistemplet（用于操
 
